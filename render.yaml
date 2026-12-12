@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: nexus-gg-api
+    runtime: docker
+    plan: free
+    region: ohio
+    rootDir: game-tracker-server
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "3001"
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: AWS_S3_REGION
+        value: eu-north-1
+      - key: AWS_ACCESS_KEY
+        sync: false
+      - key: AWS_SECRET_KEY
+        sync: false
