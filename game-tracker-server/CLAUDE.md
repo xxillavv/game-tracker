@@ -31,7 +31,7 @@
 ---
 
 ## 3. Структура проєкту
-- `src/main.ts` — bootstrap: CORS (`http://localhost:3000`), глобальний префікс `api`, `ValidationPipe`, `cookieParser`, `GlobalExceptionFilter`.
+- `src/main.ts` — bootstrap: CORS (`CORS_ORIGIN` через кому, за замовчуванням `http://localhost:3000`), глобальний префікс `api`, `ValidationPipe`, `cookieParser`, `GlobalExceptionFilter`.
 - `src/<feature>/` — фіч-модулі: `auth`, `users`, `connections`, `statistics`, `matches`, `leaderboard`. Кожен містить `*.module.ts`, `*.controller.ts`, `*.service.ts` та `*.spec.ts` для контролера і сервісу.
 - `src/guards/auth.guard.ts` — `AuthGuard`, читає `accessToken` з cookie і кладе `request.user.userId`.
 - `src/exceptionFilters/global.filter.ts` — глобальний фільтр помилок.
@@ -57,7 +57,7 @@
   - У `select` повертай лише потрібні поля; ніколи не віддавай назовні `password` чи токени.
   - Зміни схеми — тільки через нову міграцію, старі міграції не редагувати.
   - Назви в схемі: моделі в PascalCase (множина), поля в camelCase з `@map("snake_case")`, таблиці через `@@map`.
-- **Секрети:** беруться з `.env` (`DATABASE_URL`, `SECRET_KEY`, `PORT`, `AWS_*`). Не хардкодь і не логуй їх, не коміть `.env`.
+- **Секрети:** беруться з `.env` (`DATABASE_URL`, `SECRET_KEY`, `PORT`, `CORS_ORIGIN`, `AWS_*`). Не хардкодь і не логуй їх, не коміть `.env`.
 - **Rate limiting:** для частих read-ендпоінтів (напр. `/me`, списки) використовуй `@SkipThrottle()`, sync-ендпоінти до зовнішніх API залишай під throttler'ом.
 - **Контракт із клієнтом:** при зміні форми відповіді чи маршруту перевір відповідні типи в `../game-tracker-client/src/types/` та API-функції в `../game-tracker-client/src/api/`.
 
