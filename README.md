@@ -10,6 +10,11 @@
 </p>
 
 <p align="center">
+  <b>🚀 Live demo:</b> <a href="https://game-tracker-flax.vercel.app">game-tracker-flax.vercel.app</a> · demo login <code>demo@nexus.gg</code> / <code>Demo1234</code><br/>
+  <sub>Frontend on Vercel · API on Render (free tier, first request after idle may take ~50s) · Postgres on Neon</sub>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js" alt="Next.js" />
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=black" alt="React" />
   <img src="https://img.shields.io/badge/NestJS-11-e0234e?style=flat-square&logo=nestjs" alt="NestJS" />
