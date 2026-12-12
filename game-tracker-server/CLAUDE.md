@@ -13,7 +13,7 @@
 - **Аутентифікація:** `@nestjs/jwt` (access-токен 15 хв) + refresh-сесії в таблиці `Sessions`, токени передаються в HTTP-only cookie (`cookie-parser`).
 - **Валідація:** `class-validator` + `class-transformer` через глобальний `ValidationPipe` (`whitelist`, `forbidNonWhitelisted`, `transform`).
 - **Зовнішні API:** OpenDota та Valve Web API через `@nestjs/axios` (`HttpService` + `firstValueFrom`).
-- **Файли:** AWS S3 (`@aws-sdk/client-s3`) для аватарів, завантаження через `multer`.
+- **Файли:** Vercel Blob (`@vercel/blob`) для аватарів, завантаження через `multer`.
 - **Rate limiting:** `@nestjs/throttler`.
 - **Тести:** Jest 30 + `@swc/jest`.
 
@@ -57,7 +57,7 @@
   - У `select` повертай лише потрібні поля; ніколи не віддавай назовні `password` чи токени.
   - Зміни схеми — тільки через нову міграцію, старі міграції не редагувати.
   - Назви в схемі: моделі в PascalCase (множина), поля в camelCase з `@map("snake_case")`, таблиці через `@@map`.
-- **Секрети:** беруться з `.env` (`DATABASE_URL`, `SECRET_KEY`, `PORT`, `CORS_ORIGIN`, `AWS_*`). Не хардкодь і не логуй їх, не коміть `.env`.
+- **Секрети:** беруться з `.env` (`DATABASE_URL`, `SECRET_KEY`, `PORT`, `CORS_ORIGIN`, `BLOB_READ_WRITE_TOKEN`). Не хардкодь і не логуй їх, не коміть `.env`.
 - **Rate limiting:** для частих read-ендпоінтів (напр. `/me`, списки) використовуй `@SkipThrottle()`, sync-ендпоінти до зовнішніх API залишай під throttler'ом.
 - **Контракт із клієнтом:** при зміні форми відповіді чи маршруту перевір відповідні типи в `../game-tracker-client/src/types/` та API-функції в `../game-tracker-client/src/api/`.
 

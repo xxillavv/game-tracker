@@ -17,9 +17,5 @@ services:
         generateValue: true
       - key: CORS_ORIGIN
         sync: false
-      - key: AWS_S3_REGION
-        value: eu-north-1
-      - key: AWS_ACCESS_KEY
-        sync: false
-      - key: AWS_SECRET_KEY
+      - key: BLOB_READ_WRITE_TOKEN
         sync: false
