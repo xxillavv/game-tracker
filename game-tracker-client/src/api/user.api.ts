@@ -8,7 +8,7 @@ export const uploadFunc = async (file: File) => {
   return axios.post(`${process.env.NEXT_PUBLIC_API_URL}/users/avatar`, formData, {
     withCredentials: true,
     headers: {
-      "Content-Type": "multipart/form/data"
+      "Content-Type": "multipart/form-data"
     },
   })
 }

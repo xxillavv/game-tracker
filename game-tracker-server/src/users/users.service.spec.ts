@@ -4,17 +4,10 @@ import { PrismaService } from '../lib/prisma.service.js';
 import { ConfigService } from '@nestjs/config';
 import { NotFoundException } from '@nestjs/common';
 
-const mockS3Send = jest.fn();
-jest.mock('@aws-sdk/client-s3', () => {
-  return {
-    S3Client: jest.fn().mockImplementation(() => ({
-      send: mockS3Send,
-    })),
-    PutObjectCommand: jest
-      .fn()
-      .mockImplementation((args: Record<string, unknown>) => args),
-  };
-});
+const mockBlobPut = jest.fn();
+jest.mock('@vercel/blob', () => ({
+  put: (...args: unknown[]) => mockBlobPut(...args) as unknown,
+}));
 
 describe('UsersService', () => {
   let service: UsersService;
@@ -30,12 +23,8 @@ describe('UsersService', () => {
   const mockConfigService = {
     getOrThrow: jest.fn((key: string) => {
       switch (key) {
-        case 'AWS_S3_REGION':
-          return 'eu-north-1';
-        case 'AWS_ACCESS_KEY':
-          return 'test-access-key';
-        case 'AWS_SECRET_KEY':
-          return 'test-secret-key';
+        case 'BLOB_READ_WRITE_TOKEN':
+          return 'test-blob-token';
         default:
           return 'test-value';
       }
@@ -165,30 +154,38 @@ describe('UsersService', () => {
   });
 
   describe('uploadAvatar', () => {
-    it('should upload avatar to S3 and update user avatar in database', async () => {
-      const fakeTime = 1700000000000;
-      jest.spyOn(Date, 'now').mockReturnValue(fakeTime);
-
-      mockS3Send.mockResolvedValue({});
+    it('should upload avatar to Blob storage and update user avatar in database', async () => {
+      const expectedUrl =
+        'https://store.public.blob.vercel-storage.com/avatars/1/avatar-abc.png';
+      mockBlobPut.mockResolvedValue({ url: expectedUrl });
       mockPrismaService.users.update.mockResolvedValue({});
 
       const fileBuffer = Buffer.from('fake image content');
       await service.uploadAvatar('avatar.png', fileBuffer, 'image/png', 1);
 
-      expect(mockS3Send).toHaveBeenCalledWith(
-        expect.objectContaining({
-          Bucket: 'game-tracker-avatars',
-          Key: `${fakeTime}_avatar.png`,
-          Body: fileBuffer,
-          ContentType: 'image/png',
-        }),
+      expect(mockBlobPut).toHaveBeenCalledWith(
+        'avatars/1/avatar.png',
+        fileBuffer,
+        {
+          access: 'public',
+          contentType: 'image/png',
+          addRandomSuffix: true,
+          token: 'test-blob-token',
+        },
       );
-
-      const expectedUrl = `https://game-tracker-avatars.s3.eu-north-1.amazonaws.com/${fakeTime}_avatar.png`;
       expect(mockPrismaService.users.update).toHaveBeenCalledWith({
         where: { userId: 1 },
         data: { avatar: expectedUrl },
       });
+    });
+
+    it('should not update the database when the upload fails', async () => {
+      mockBlobPut.mockRejectedValue(new Error('Blob upload failed'));
+
+      await expect(
+        service.uploadAvatar('avatar.png', Buffer.from('x'), 'image/png', 1),
+      ).rejects.toThrow('Blob upload failed');
+      expect(mockPrismaService.users.update).not.toHaveBeenCalled();
     });
   });
 });

@@ -10,7 +10,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   images: {
-    remotePatterns: [new URL('https://game-tracker-avatars.s3.eu-north-1.amazonaws.com/**')],
+    remotePatterns: [
+      new URL('https://*.public.blob.vercel-storage.com/**'),
+      new URL('https://game-tracker-avatars.s3.eu-north-1.amazonaws.com/**'),
+    ],
   },
   async rewrites() {
     return [

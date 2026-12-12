@@ -22,7 +22,7 @@
   <img src="https://img.shields.io/badge/PostgreSQL-16-4169e1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
-  <img src="https://img.shields.io/badge/AWS_S3-Avatars-ff9900?style=flat-square&logo=amazons3&logoColor=white" alt="AWS S3" />
+  <img src="https://img.shields.io/badge/Vercel_Blob-Avatars-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel Blob" />
 </p>
 
 ---
@@ -46,7 +46,7 @@
 
 ## 🌐 Overview
 
-**NEXUS.gg** is a full-stack monorepo application that lets gamers link their external gaming accounts (Steam / Dota 2), view real-time statistics synced from OpenDota, browse global competitive leaderboards pulled from the official Valve Web API, and manage their profile with avatar uploads to AWS S3.
+**NEXUS.gg** is a full-stack monorepo application that lets gamers link their external gaming accounts (Steam / Dota 2), view real-time statistics synced from OpenDota, browse global competitive leaderboards pulled from the official Valve Web API, and manage their profile with avatar uploads to Vercel Blob.
 
 The project is split into two packages:
 
@@ -74,7 +74,7 @@ The project is split into two packages:
 <td width="50%">
 
 ### 👤 User Profiles
-- Custom avatar uploads to AWS S3
+- Custom avatar uploads to Vercel Blob
 - Editable username & email
 - Activity stats (wins, losses, hours played)
 - Search users by username
@@ -147,9 +147,9 @@ The project is split into two packages:
 |---|---|
 | **NestJS 11** | Progressive Node.js framework (ES Modules) |
 | **Prisma ORM 7.8** | Type-safe database access & migrations |
-| **PostgreSQL** | Relational database (AWS RDS) |
+| **PostgreSQL** | Relational database (Neon) |
 | **JWT** | Authentication with token rotation |
-| **AWS S3** | Cloud storage for user avatars |
+| **Vercel Blob** | Cloud storage for user avatars |
 | **OpenDota API** | Player stats, match history, ratings |
 | **Valve Web API** | Official Dota 2 division leaderboards |
 | **class-validator** | DTO validation with decorators |
@@ -222,7 +222,7 @@ game-tracker/
 - **Node.js** ≥ 20.x
 - **npm** ≥ 10.x
 - **PostgreSQL** ≥ 15 (local or cloud — e.g. AWS RDS, Supabase)
-- **AWS S3 Bucket** (for avatar storage)
+- **Vercel Blob store** (for avatar storage)
 
 ### 1. Server Setup
 
@@ -280,10 +280,8 @@ DATABASE_URL="postgresql://user:password@host:5432/game_tracker?sslmode=require"
 # Authentication
 SECRET_KEY="your-jwt-secret-key"
 
-# AWS S3 (Avatar Storage)
-AWS_S3_REGION="eu-north-1"
-AWS_ACCESS_KEY="your-aws-access-key-id"
-AWS_SECRET_KEY="your-aws-secret-access-key"
+# Vercel Blob (Avatar Storage)
+BLOB_READ_WRITE_TOKEN="vercel_blob_rw_..."
 ```
 
 | Variable | Required | Description |
@@ -291,9 +289,7 @@ AWS_SECRET_KEY="your-aws-secret-access-key"
 | `PORT` | ✅ | Port for the NestJS server (default: `3001`) |
 | `DATABASE_URL` | ✅ | PostgreSQL connection string |
 | `SECRET_KEY` | ✅ | Secret key for JWT token signing |
-| `AWS_S3_REGION` | ✅ | AWS region for S3 bucket |
-| `AWS_ACCESS_KEY` | ✅ | IAM access key ID for S3 |
-| `AWS_SECRET_KEY` | ✅ | IAM secret access key for S3 |
+| `BLOB_READ_WRITE_TOKEN` | ✅ | Vercel Blob read-write token for avatar uploads |
 
 ---
 
